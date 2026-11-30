@@ -18,7 +18,13 @@ function Product({ name, price }: { name: string; price: number }) {
 }
 
 const App = () => {
-  return <Product name="Laptop" price={50000} />;
+  return (
+    <>
+      <Product name="Laptop" price={50000} />
+      <Product name="Keyboard" price={2000} />
+      <Product name="Mouse" price={800} />
+    </>
+  );
 };
 
 export default App;
