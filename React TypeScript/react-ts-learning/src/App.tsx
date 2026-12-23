@@ -1,25 +1,54 @@
 import { useState } from "react";
 
 const App = () => {
-  const [price, setPrice] = useState<number | "">("");
+  type Product = {
+    name: string;
+    price: number;
+    quantity: number;
+  };
+
+  const [product, setProduct] = useState<Product>({
+    name: "",
+    price: 50000,
+    quantity: 5,
+  });
   return (
-    <div className="flex flex-col items-center ">
-      <h2>{price === "" ? "Enter Number" : price}</h2>
+    <>
+      <h2>{product.name || "Laptop"}</h2>
+      <h2>{product.price}</h2>
+      <h2>{product.quantity}</h2>
+      <button
+        className="bg-green-400 p-1 hover:bg-green-600 hover:cursor-po rounded-2xl"
+        onClick={() =>
+          setProduct((prev) => ({ ...prev, quantity: prev.quantity + 1 }))
+        }
+      >
+        Increase Quantity
+      </button>
+      <button
+        className="bg-red-400 p-1 hover:bg-red-600 hover:cursor-po rounded-2xl"
+        onClick={() =>
+          setProduct((prev) => ({
+            ...prev,
+            quantity: prev.quantity > 0 ? prev.quantity - 1 : prev.quantity,
+          }))
+        }
+      >
+        Decrease Quantity
+      </button>
       <input
-        type="number"
-        placeholder="Enter Price"
-        value={price}
+        type="text"
+        placeholder="Enter name here"
+        className="border-2 border-black"
+        value={product.name}
         onChange={(e) =>
-          setPrice(e.target.value === "" ? "" : Number(e.target.value))
+          setProduct((prev) => ({
+            ...prev,
+            name: e.target.value === "" ? "" : e.target.value,
+          }))
         }
       />
-      <button
-        className="bg-blue-400 text-white py-0.5 px-2 rounded-2xl border-2 border-black"
-        onClick={() => setPrice("")}
-      >
-        CLEAR
-      </button>
-    </div>
+    </>
   );
 };
 
